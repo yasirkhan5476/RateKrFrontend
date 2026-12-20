@@ -1,6 +1,7 @@
 import { Badge, Button, Container, Nav, Navbar, Stack } from "react-bootstrap";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/authContext.jsx";
+import logoratekr from "../assets/Images/RatekrLogo.png";
 
 const NAV_ITEMS = [
   { label: "Projects", href: "/projects" },
@@ -40,15 +41,23 @@ export default function AppNavbar() {
       <Container fluid="xl">
         <a
           href="/projects"
-          className="navbar-brand d-flex align-items-center gap-2 fw-bold text-decoration-none me-4"
+          className="navbar-brand d-flex align-items-center text-decoration-none me-4 flex-shrink-0"
         >
-          <span
-            className="d-inline-flex align-items-center justify-content-center rounded-2 bg-primary text-white fw-bold"
-            style={{ width: 32, height: 32, fontSize: "0.95rem" }}
+          <div
+            className="rounded-3 overflow-hidden d-flex align-items-center justify-content-center"
+            style={{ width: 128, height: 42 }}
           >
-            R
-          </span>
-          <span className="text-white">RateKr</span>
+            <img
+              src={logoratekr}
+              alt="RateKr"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                transform: "scale(1.35)",
+              }}
+            />
+          </div>
         </a>
 
         <Navbar.Toggle aria-controls="ratekr-nav" className="border-0" />
